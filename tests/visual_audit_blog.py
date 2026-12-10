@@ -18,7 +18,8 @@ OUT = REPO / "ui-audit"
 SLUGS = ("", "dogum-gunu-hediyesi-nasil-secilir/",
          "cocuklar-icin-oyuncak-secerken/", "kucuk-butceyle-anlamli-hediyeler/",
          "okul-kirtasiye-listesi/", "gunluk-taki-kombinleri/", "yeni-ev-hediyesi-fikirleri/",
-         "hediye-paketi-yapimi/", "kolye-uzunlugu/", "defter-boyutlari/")
+         "hediye-paketi-yapimi/", "kolye-uzunlugu/", "defter-boyutlari/",
+         "din-kagit-boyutlari/")
 WIDTHS = (320, 375, 390, 430, 768, 1024, 1440)
 MIN_GUTTER = 19
 
