@@ -193,6 +193,7 @@ BLOG_SLUGS = (
     ("blog", "dogum-gunu-hediyesi-nasil-secilir", "index.html"),
     ("blog", "cocuklar-icin-oyuncak-secerken", "index.html"),
     ("blog", "kucuk-butceyle-anlamli-hediyeler", "index.html"),
+    ("blog", "din-kagit-boyutlari", "index.html"),
 )
 
 
