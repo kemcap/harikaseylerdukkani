@@ -31,7 +31,7 @@ class SharedComponentsTests(unittest.TestCase):
             shared.COMPONENT_ROOT / "footer.html", shared.SHELL_FOOTER)
 
     def test_public_page_types_have_one_identical_shell(self):
-        self.assertEqual(len(SAMPLES), 10)  # homepage + 4 categories + atelier + 4 blog pages
+        self.assertEqual(len(SAMPLES), 11)  # homepage + 4 categories + atelier + 5 blog pages
         for relative, path in SAMPLES.items():
             with self.subTest(page=str(relative)):
                 source = path.read_text(encoding="utf-8")
@@ -69,7 +69,7 @@ class SharedComponentsTests(unittest.TestCase):
         pages.extend(public_root / slug / "index.html"
                      for slug in (*shared.CATEGORY_SLUGS, shared.ATELIER_SLUG))
         pages.append(ROOT / "sticky-discovery" / "index.html")
-        self.assertEqual(len(pages), 16)  # 9 articles + blog index + 4 categories + homepage + atelier
+        self.assertEqual(len(pages), 17)  # 10 articles + blog index + 4 categories + homepage + atelier
         for path in pages:
             relative = (Path("index.html") if path.parent.name == "sticky-discovery"
                         else path.relative_to(public_root))
@@ -103,7 +103,7 @@ class SharedComponentsTests(unittest.TestCase):
         public_sections = (*shared.CATEGORY_SLUGS, shared.ATELIER_SLUG)
         paths = [Path(slug) / "index.html" for slug in public_sections]
         paths.extend(Path(*parts) for parts in shared.BLOG_SLUGS)
-        self.assertEqual(len(paths), 9)
+        self.assertEqual(len(paths), 10)
         self.assertEqual(shared.page_type(Path("blog/yeni-yazi/index.html")), "blog")
         for path in paths:
             self.assertIn(shared.page_type(path),
