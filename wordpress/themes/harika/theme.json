@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": { "contentSize": "760px", "wideSize": "1320px" },
+    "color": {
+      "palette": [
+        { "slug": "primary", "name": "Primary", "color": "#3d7c5d" },
+        { "slug": "dark", "name": "Dark", "color": "#28513e" },
+        { "slug": "background", "name": "Background", "color": "#fbf7ef" },
+        { "slug": "surface", "name": "Surface", "color": "#ffffff" },
+        { "slug": "accent", "name": "Accent", "color": "#ef9b7b" },
+        { "slug": "soft", "name": "Soft", "color": "#dcecdf" },
+        { "slug": "ink", "name": "Ink", "color": "#294138" },
+        { "slug": "cream", "name": "Cream", "color": "#fff7e8" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        { "slug": "sans", "name": "Sans", "fontFamily": "Inter, 'Segoe UI', Arial, sans-serif" },
+        { "slug": "serif", "name": "Serif", "fontFamily": "Georgia, 'Times New Roman', serif" }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--background)",
+      "text": "var(--wp--preset--color--ink)"
+    },
+    "typography": { "fontFamily": "var(--wp--preset--font-family--sans)" },
+    "elements": {
+      "heading": { "typography": { "fontFamily": "var(--wp--preset--font-family--serif)" } },
+      "link": { "color": { "text": "var(--wp--preset--color--primary)" } }
+    }
+  },
+  "templateParts": [
+    { "name": "header", "title": "Header", "area": "header" },
+    { "name": "footer", "title": "Footer", "area": "footer" }
+  ]
+}

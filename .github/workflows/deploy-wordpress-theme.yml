@@ -1,0 +1,61 @@
+name: Deploy WordPress theme to Turhost (FTPS)
+
+# Separate from the Döşemealtı deployment: own FTP account, own folder.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "wordpress/themes/harika/**"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test mode: connect and list planned uploads without changing files"
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: turhost-wordpress-theme-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Pushes deploy only once TURHOST_WP_DEPLOY_ENABLED=true is set in Actions Variables.
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.TURHOST_WP_DEPLOY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install lftp
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp
+
+      - name: Upload theme
+        env:
+          FTP_HOST: ${{ secrets.TURHOST_FTP_HOST }}
+          FTP_USER: ${{ secrets.TURHOST_WP_FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.TURHOST_WP_FTP_PASSWORD }}
+        run: scripts/deploy_wp_theme.sh
+
+      - name: Verify the theme is in the WordPress theme folder
+        if: ${{ env.DRY_RUN != 'true' }}
+        run: |
+          set -euo pipefail
+          url="https://harikaseylerdukkani.com/wp-content/themes/harika/style.css"
+          for attempt in 1 2 3; do
+            if curl --fail --silent --show-error --compressed --max-time 20 "$url?v=$GITHUB_SHA" -o /tmp/live.css &&
+                cmp -s wordpress/themes/harika/style.css /tmp/live.css; then
+              echo "Verified $url"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::$url does not match the uploaded theme. Check the folder of the FTP account."
+          exit 1
